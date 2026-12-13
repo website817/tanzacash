@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071a35"><title>TANZACASH Admin Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="admin-body">
+<header class="header admin-header">
+ <a class="brand" href="index.html"><span class="brand-icon">T</span><span class="brand-name">TANZA<span>CASH</span><small>ADMINISTRATION</small></span></a>
+ <a class="back-site" href="index.html">← View website</a>
+</header>
+<main class="admin-layout">
+ <aside class="admin-sidebar"><div class="admin-label">WORKSPACE</div><a class="active" href="#settings">⚙ &nbsp; Website settings</a><a href="#language">文 &nbsp; Language settings</a><div class="sidebar-note">TANZACASH<br><small>Demo administration panel</small></div></aside>
+ <section class="admin-content" id="settings">
+  <div class="admin-kicker">CONTROL PANEL / SETTINGS</div><h1>Website dashboard</h1><p class="admin-intro">Manage your website preferences from one place.</p>
+  <div class="admin-card" id="language">
+   <div class="card-heading"><div><span class="setting-icon">文</span><div><h2>Website language</h2><p>Choose the language visitors see across the public website.</p></div></div><span class="saved-badge">● LOCAL SETTING</span></div>
+   <div class="language-options">
+    <button class="language-option" data-lang="en"><span class="language-flag">🇬🇧</span><span><b>English</b><small>Use English across the website</small></span><span class="radio"></span></button>
+    <button class="language-option" data-lang="sw"><span class="language-flag">🇹🇿</span><span><b>Kiswahili</b><small>Tumia Kiswahili kwenye tovuti nzima</small></span><span class="radio"></span></button>
+   </div>
+   <div class="setting-actions"><span id="languageStatus">Current language: English</span><button class="save-button" id="saveLanguage">Save language</button></div>
+   <div class="admin-hint">The selected language is saved in this browser and applied to the public website when it is opened on this device/browser. For a multi-admin live system, connect this setting to an authenticated backend before production.</div>
+  </div>
+  <div class="admin-card preview-card"><h2>Language preview</h2><p>These examples update when you choose a language.</p><div class="preview-box"><span>WEBSITE HEADLINE</span><strong id="previewHeadline">Your next move starts here.</strong><small id="previewSub">Explore finance options built for Tanzania.</small></div></div>
+  <div class="admin-warning"><b>Security note</b><p>This is a front-end demo dashboard. It is not protected by admin authentication yet. Do not publish sensitive controls until secure admin login and role permissions are implemented.</p></div>
+ </section>
+</main>
+<script src="dashboard.js"></script>
+</body></html>
