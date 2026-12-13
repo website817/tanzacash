@@ -29,6 +29,15 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
+
+      - name: Diagnose admin database
+        run: |
+          npx wrangler@4 d1 execute tanzacash-db --remote --command="SELECT COUNT(*) AS admin_count FROM admin_users;"
+          npx wrangler@4 d1 execute tanzacash-db --remote --command="SELECT COUNT(*) AS audit_count FROM audit_events;"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
       - name: Deploy to Cloudflare
         run: npx wrangler@4 deploy
         env:
